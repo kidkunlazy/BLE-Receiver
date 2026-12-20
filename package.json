@@ -1,0 +1,25 @@
+{
+  "name": "ble-receiver",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "test": "node --test receiver.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "请新建一个 D1 数据库保存蓝牙广播。表内记录满 72 小时后会自动清理。"
+      },
+      "VIEW_KEY": {
+        "description": "网页登录密钥。请另外生成并保存一串随机的 64 位英文字母和数字，不可与 INGEST_KEY 相同。"
+      },
+      "INGEST_KEY": {
+        "description": "手机上传密钥。请生成并保存一串随机的 64 位英文字母和数字，部署后填入 App Key。"
+      }
+    }
+  }
+}
